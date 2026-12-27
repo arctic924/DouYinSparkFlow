@@ -1,128 +1,69 @@
 # DouYin Spark Flow
 
+![cover](docs/images/cover.png)
+
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)
 ![Playwright](https://img.shields.io/badge/Playwright-%E2%9C%94-green?logo=playwright)
 ![chrome-headless-shell](https://img.shields.io/badge/chrome--headless--shell-%E2%9C%94-brightgreen?logo=googlechrome)
 
-## 🎉 2026 正月限定（除夕至正月十五）
+## 贡献者
 
-除夕当天到正月十五期间，可开启祝福模式，每日向好友发送与当日相关的祝福语。
+感谢所有为本项目做出贡献的开发者：
 
-### 启用方法
+[![contributors](https://contrib.rocks/image?repo=2061360308/DouYinSparkFlow)](https://github.com/2061360308/DouYinSparkFlow/graphs/contributors)
 
-拉取最新代码后，将 `config.json` 中 `happyNewYear` 下的 `enabled` 设为 `true`。
+## 📌 项目介绍
 
-`happyNewYear.messageTemplate` 为正月祝福模板，支持以下占位符：
+**抖音火花自动续火脚本**一款轻量实用的抖音互动脚本，可自动为你和抖音好友续火花，无需手动操作。
 
-1. `[API]`：祝福语
-2. `[data]`：公历日期，例如 2026年02月16日
-3. `[data_lunar]`：农历日期，例如 农历除夕、正月初一、正月初二 等
+**工作原理**：使用`CloakBrowse`（基于PlayWright）自动化操作[抖音聊天网页版](https://www.douyin.com/chat)，进行定时发送抖音消息来续火花
 
-## 交流讨论
+![界面展示](docs/images/任务配置界面.png)
+
+![界面展示](docs/images/消息模板界面.png)
+
+✅ 支持 可视化应用，操作简单方便
+
+✅ 支持 Docker 部署
+
+✅ 可安装在挂机宝长期托管，也可安装到个人日常电脑日常开机静默执行
+
+✅ 支持文本、动态表情、图片，视频四种消息类型，同时加入一言、天气、热点新闻、emoji表情拓展文本内容丰富度
+
+### 特性/优势
+
+| 特性/优势 | 说明 |
+| --- | --- |
+| 🖥 **可视化应用** | 提供Windows/Linux平台可执行程序，下载直接使用（小白友好） |
+| 🐳 **可选Docker 一键部署** | 提供Docker镜像与Compose配置文件，自带密码保护的网页：改好友、改消息、换 Cookie、看日志、点按钮跑任务，不用碰命令行 |
+| 👥 **多用户** | 同时批量支持多个账户，统一管理账号配置与续火花任务 |
+| 🎯 **多目标** | 一个账户支持多个续火花目标，且可通过筛选条件为不同目标匹配不同消息 |
+| 🧪 **可视化消息模板编辑** | 在网页中拖拽编辑消息块并预览聊天效果，支持图文、视频、表情和函数插入，可配置条件筛选并一键测试发送 |
+| 🎬 **按类型转发热门视频** | 视频池来自**你自己点过赞的「我的喜欢」+ 抖音热点榜**，按类型随机挑：美食介绍 / 旅游攻略 / 宠物猫狗 / 拍照相关 / 我的喜欢；每类的关键词在网页里可自己加减 |
+| 😄 **动态表情** | 支持插入并发送抖音原生动态表情，按名称与分类匹配，增强聊天活人感 |
+| 📰 **热点新闻** | 接入 UAPI 热榜接口，支持 50 个平台多选，可在模板中按平台获取实时热点标题 |
+| 💬 **一言支持** | 通过 `hitokoto()` 函数随机获取一言，支持按类型筛选和自定义超时，丰富消息内容 |
+| 🌦️ **每日天气** | 通过 `weather(city="北京")` 查询指定城市的当前天气与当日温度范围，支持超时设置 |
+| 🤖 **AI 陪聊** | 基于 DeepSeek / OpenAI 兼容接口，可对选定好友和群聊的新消息生成自然回复，支持角色提示词、上下文轮数、回复冷却与字数限制 |
+| 🧩 **高度自由的消息模板** | 基于 Jinja2 语法，可使用变量、条件判断、循环及函数自由组合文本、图片、视频、表情和话题素材 |
+| 🛡️ **CloakBrowser 自动化环境** | 使用 CloakBrowser（基于 Playwright）提供稳定的自动化操作环境，降低被判别为机器的风险 |
+
+## 🚀 使用方法
+
+保姆级教程见 [项目文档-https://oilu.cn/DouYinSparkFlow](https://oilu.cn/DouYinSparkFlow)
+
+## 📢交流讨论
 
 已开放讨论区，有疑问或展示相关成果，发布话题需求的可以加入讨论
 
 [跳转讨论区](https://github.com/2061360308/DouYinSparkFlow/discussions)
 
-## 📌 简单介绍
+此外创建了一个QQ群，用于收集反馈信息，交流讨论，[点此加入](https://qun.qq.com/universal-share/share?ac=1&authKey=r6QyQAfAdjDnardyxro5kycsnF%2BdsLBTGUPWh7gFxqutzbbVF2shbgmqNJyCRdbZ&busi_data=eyJncm91cENvZGUiOiIxMDkxNjUxNDYyIiwidG9rZW4iOiJPdlB6dDU2Y2RxMzZ3L2ZWU01LNWtxM0ZWSW56QzlpSmZ5dnZVYWI3dzJWY2hVQmROeHZHN3QwdEpvUGJsc0JnIiwidWluIjoiMjA2MTM2MDMwOCJ9&data=L-_Gkg2cVrzDBW6FWJnD31g0RDbq67_YR0WK17hkRrMetritPsn3gvtBMXpTmY8Y8UZDlwY9qz5liHbbG3YDlg&svctype=4&tempid=h5_group_info
+)
 
-**抖音火花自动续火脚本**一款轻量实用的抖音互动脚本，可自动为你和抖音好友续火花，无需手动操作。
+## ⭐Star 趋势
 
-✅ 支持 GitHub Actions 自动运行（开箱即用的 Workflow 配置）
-
-✅ 也可部署至自有服务器，灵活适配个人使用场景
-
-### 特性
-
-- [x] 多用户,同时批量支持多个账户
-- [x] 多目标,一个账户支持多个续火花目标
-- [x] 一言支持,更丰富的消息文本
-
-使用`PlayWright`以及`chrome-headless-shell`自动化操作[抖音创作者中心](https://creator.douyin.com/)，进行定时发送抖音消息来续火花
-
-## 🚀 使用方法
-
-### 1. 克隆项目到本地，并完成环境配置
-
-```shell
-pip install -r requirements.txt
-cp usersData.example.json usersData.json
-```
-
-### 2. 运行main.py
-
-首次运行`python main.py`时，会自动下载需要的测试浏览器，默认从Mozilla的镜像站下载，需要保证网络通畅。
-
-![main.py运行截图](docs/images/屏幕截图%202026-02-14%20223607.png)
-
-### 3. 登录用户
-
-运行main.py后，会弹出可选择的项目，这时选择添加用户登录，你可以选择添加多个用户。具体操作方式根据提示在弹出窗口扫码登录抖音创作者中心即可，登录成功后你需要根据提示查看对应联系人的名称，并在控制台输入。
-
-### 4. 更改配置
-
-你可以选择更改config.json中的配置，目前proxyAddress的代理设置还没有实现。其他项目解释如下：
-
-|名称|作用解释|期望值|
-|-----|-----|-----|
-|multiTask|是否启用多任务，登录多个账户后生效，启用后同时操作多个账户的任务加快执行速度|`true` `false`|
-|taskCount|最大同时操作的账户数目，需要先启用multiTask|int，默认`5`|
-|messageTemplate|发送消息的模板，可以从抖音聊天框编辑好后直接复制过来，这样可以拿到简单表情的代码，例如`[盖瑞]`|使用`[API]`引用每日一言内容 默认值为： `[盖瑞]今日火花[加一]\n—— [右边] 每日一言 [左边] ——\n[API]`|
-|hitokotoTypes|每日一言消息允许的类型|可以留空使用所有类型`[]`,全部可选类型的列表为：`["动画","漫画","游戏","文学","原创","来自网络","影视","诗词","哲学","抖机灵","其他"]`|
-
-### 5. 测试运行
-
-再次运行main.py之后选择`3.本地运行任务`,查看是否能够正常执行任务
-
-### 6. Github Acion部署
-
-项目可以部署到Github Action每日定时触发，在测试完毕后，你需要将本地代码推送到自己的Github仓库，你也可以选择直接克隆本仓库后续将config.json同步即可（如果你更改了设置的话）。本地通过usersData.json存储已经登录的账户凭证，为了防止信息泄露，Action不能像本地那样从明文读取这个配置，也不要将这个文件上传到Github，正确做法是将内容存放到`secrets`中
-
-> 方法: 在你的Github仓库下操作，选择settings->Environments，在下面新建一个`user-data`环境，继续在这个`user-data`环境的Environment secrets添加名为`USER_DATA`的项目
-
-![创建`user-data`环境图](docs/images/屏幕截图%202026-02-14%20224915.png)
-
-关于这个配置的内容可以再次运行main.py,选择`2. 获取Github Action配置`将对应输出内容填入`USER_DATA`的值即可
-
-![填写配置内容图](docs/images/屏幕截图%202026-02-14%20224951.png)
-
-### 7. （可选）手动触发Action进行测试
-
-仓库的工作流中添加了`workflow_dispatch`以便允许进行手动触发，在初次配置完成后可以通过手动触发Action来进行验证。
-
-![手动测试](docs/images/屏幕截图%202026-02-14%20224614.png)
-
-## 💬 问题解答
-
-1. 首次**克隆仓库**后启用Action
-
-    **解答：**
-
-    克隆后Github Action 默认在新仓库中是关闭的。你需要在克隆仓库后，手动进入你的 Github 仓库页面，依次点击 `Actions` 选项卡，首次进入会看到“启用工作流”或“Enable workflows”按钮，点击即可激活仓库中的 Action 工作流。
-
-    启用后，工作流会根据 `.github/workflows` 目录下的配置自动运行。你可以通过手动触发（workflow_dispatch）或等待定时任务自动执行。
-
-    > 注意：首次启用后建议手动运行一次，确保配置无误。
-
-2. 运行一段时间后Github提示仓库太久没有新活动，定时Action被禁用
-
-    > 通常提示：Scheduled workflows disabled
-To reduce unnecessary workflow runs, scheduled workflows have been disabled in this repository because it has been more than 60 days since the last commit.
-
-    ![Scheduled workflows disabled
-To reduce unnecessary workflow runs, scheduled workflows have been disabled in this repository because it has been more than 60 days since the last commit.](docs/images/image.png)
-
-    **解答：**
-
-    这是 Github 的自动保护机制：如果仓库 60 天内没有任何提交或活动，所有定时（schedule）类型的 Action 会被自动禁用，防止资源浪费。
-
-    遇到这种情况，只需在仓库内进行一次代码提交（如修改 README 或随便提交一个空白更改），然后重新进入 Actions 页面，点击提示条上的“Enable workflow”或“启用工作流”按钮，即可恢复定时任务。
-
-    恢复后，定时 Action 会重新按照 workflow 文件的 schedule 设定自动运行。
-
-    建议：如果你长期需要定时任务，定期（如每月）做一次无关紧要的提交，防止被自动禁用。
-
-    > 补充，我在仓库中尝试引入了`liskin/gh-workflow-keepalive`，理论上在此之后复刻仓库的或者进行同步后的仓库不需要再手动保活，具体详见action的`workflow-keepalive` Job
+[![Star History Chart](https://api.star-history.com/svg?repos=2061360308/DouYinSparkFlow&type=Date)](https://www.star-history.com/#2061360308/DouYinSparkFlow&Date)
 
 ## ⚠️ 免责声明
 

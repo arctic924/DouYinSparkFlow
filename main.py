@@ -1,59 +1,86 @@
-import json
-import asyncio
-import argparse
-from rich.console import Console
-from rich.prompt import Prompt
-from core.login import userLogin
-from utils.github_action_config import print_github_action_config
+"""程序入口：按启动模式分派。
 
-# 初始化 rich 控制台
-console = Console()
+    python main.py [task]          跑一轮任务（默认；GitHub Actions / Docker cron）
+    python main.py fc              云函数模式：起 HTTP Server 等定时触发器
+    python main.py console         Docker/web 控制台：HTTP + 登录截图/输入转发
+    python main.py app             本地可视化工具（配置生成 / 账户登录 / 定时任务）
+    python main.py chat            常驻 AI 陪聊（Ctrl+C 停止）
+    python main.py scheduler ...   注册/卸载本机系统定时任务（见 app/scheduler/）
+
+命令行参数优先于环境变量 RUN_MODE；都不指定时默认 task。
+PyInstaller 打包的 exe（sys.frozen）不带参数时默认 app。
+"""
+
+import os
+import sys
+
+
+def _load_env() -> None:
+    """加载 .env：优先当前目录，其次工具数据目录（deb 装在 /opt 时）。"""
+    override = os.getenv("CONSOLE_ENV_FILE", "").strip()
+    if override:
+        from dotenv import load_dotenv
+
+        load_dotenv(override)
+        return
+    if os.path.exists(".env"):
+        from dotenv import load_dotenv
+
+        load_dotenv(".env")
+        return
+    try:
+        from app import paths
+    except Exception:
+        return
+    if paths.ENV_FILE.is_file():
+        from dotenv import load_dotenv
+
+        load_dotenv(paths.ENV_FILE)
+
+
+_load_env()
+
+# Windows 的 C 运行时读不懂 IANA 时区名（如 Asia/Shanghai），.env 里的 TZ 会把
+# datetime.now()/date.today() 带偏（实测差 7 小时）；Windows 直接用系统时区，删掉 TZ。
+# Linux/Docker 保留 TZ（cron 需要）。
+if sys.platform == "win32":
+    os.environ.pop("TZ", None)
+
+_DEFAULT_MODE = "app" if getattr(sys, "frozen", False) else "task"
+MODE = (
+    sys.argv[1] if len(sys.argv) > 1 else os.getenv("RUN_MODE", _DEFAULT_MODE)
+).strip().lower()
 
 
 def main():
-    console.print("[bold green]欢迎使用 DouYin Spark Flow[/bold green]")
-    console.print("[bold yellow]请选择一个操作：[/bold yellow]")
-    console.print("[cyan]1.[/cyan] 添加用户登录")
-    console.print("[cyan]2.[/cyan] 获取Github Action配置")
-    console.print("[cyan]3.[/cyan] 本地运行任务")
+    if MODE in {"fc", "serve"}:
+        from core.fc_server import serve
 
-    # 获取用户选择
-    choice = Prompt.ask(
-        "[bold green]请输入选项编号 (1/2/3)[/bold green]", choices=["1", "2", "3"]
-    )
+        serve()
+    elif MODE in {"console", "web", "webconsole"}:
+        from app.web.http_host import serve as console_serve
 
-    if choice == "1":
-        console.print("[bold blue]正在添加登录，请稍候...[/bold blue]")
-        while True:
-            asyncio.run(userLogin())
-            if (
-                Prompt.ask(
-                    "[bold yellow]是否继续添加用户登录？(y/n)[/bold yellow]",
-                    choices=["y", "n"],
-                )
-                == "n"
-            ):
-                break
-    elif choice == "2":
-        print_github_action_config()
-
-    elif choice == "3":
+        raise SystemExit(console_serve())
+    elif MODE in {"task", "run", "cli", ""}:
         from core.tasks import runTasks
-        asyncio.run(runTasks())
+
+        raise SystemExit(runTasks())
+    elif MODE in {"scheduler", "schedule"}:
+        from app.scheduler.cli import main as scheduler_main
+
+        raise SystemExit(scheduler_main(sys.argv[2:]))
+    elif MODE in {"app", "configtool", "config", "gui", "tool"}:
+        from app.web.host import run as app_run
+
+        raise SystemExit(app_run())
+    elif MODE in {"chat", "ai"}:
+        from core.ai.runner import cli
+
+        raise SystemExit(cli())
+    else:
+        print(f"未知启动模式: {MODE}（可选：task / fc / app / scheduler / chat）", file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == "__main__":
-    # 设置命令行参数解析
-    parser = argparse.ArgumentParser(description="DouYin Spark Flow 工具")
-    parser.add_argument(
-        "--doTask",  # 参数名
-        action="store_true",  # 如果提供该参数，则值为 True；否则为 False
-        help="是否直接运行任务（默认为 False）",
-    )
-    args = parser.parse_args()
-
-    if args.doTask:
-        from core.tasks import runTasks
-        asyncio.run(runTasks())
-    else:
-        main()
+    main()
